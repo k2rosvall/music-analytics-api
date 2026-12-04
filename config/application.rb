@@ -28,5 +28,15 @@ module MusicAnalyticsApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # https://guides.rubyonrails.org/api_app.html#using-session-middlewares
+    # Because the API doesn't include the cookie storage, and Rails 8 authentication
+    # module needs it apparently
+
+    config.session_store :cookie_store, key: "_your_app_session"
+
+    config.middleware.use ActionDispatch::Cookies
+
+    config.middleware.use config.session_store, config.session_options
   end
 end
