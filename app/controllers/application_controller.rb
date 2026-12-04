@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::API
   include Authentication
+  include ActionController::RequestForgeryProtection
 
    protect_from_forgery with: :exception
 
